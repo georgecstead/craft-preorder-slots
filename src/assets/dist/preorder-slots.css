@@ -1,0 +1,16 @@
+/* Preorder Slots widget — inherits site fonts/colors, minimal layout only. */
+.ps-widget { max-width: 36rem; }
+.ps-widget label { display: block; font-weight: 600; margin: 0 0 .25rem; }
+.ps-widget input, .ps-widget select, .ps-widget textarea { width: 100%; padding: .5rem; margin: 0 0 1rem; box-sizing: border-box; }
+.ps-widget fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+.ps-widget fieldset label { font-weight: 400; display: flex; gap: .5rem; align-items: center; }
+.ps-widget fieldset input { width: auto; margin: 0; }
+.ps-errors p { color: #b3261e; margin: 0 0 .5rem; }
+.ps-lines { list-style: none; padding: 0; margin: 1rem 0; }
+.ps-lines li { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; }
+.ps-lines .ps-total { border-top: 1px solid currentColor; font-size: 1.1em; }
+.ps-reference { margin: 0 0 1rem; opacity: .75; }
+.ps-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.ps-actions a { padding: .6rem 1rem; border: 1px solid currentColor; border-radius: .375rem; text-decoration: none; }
+.ps-actions a.ps-disabled { opacity: .45; pointer-events: none; }
+@media print { .ps-actions, .ps-widget form { display: none; } }
