@@ -1,0 +1,57 @@
+<section class="ps-widget" data-ps-root data-ps-now="{{ now }}"
+         data-ps-config="{{ config|json_encode|e('html_attr') }}"
+         data-ps-booked="{{ bookedCounts|json_encode|e('html_attr') }}">
+    <h2>{{ heading }}</h2>
+    <p>{{ intro }}</p>
+
+    <form novalidate>
+        <label for="{{ idPrefix }}-date">Date</label>
+        <select id="{{ idPrefix }}-date" name="date"></select>
+
+        <label for="{{ idPrefix }}-slot">Time slot</label>
+        <select id="{{ idPrefix }}-slot" name="slotStart"></select>
+
+        <fieldset>
+            <legend>Pickup or delivery</legend>
+            {% if config.pickupEnabled %}
+                <label>
+                    <input type="radio" name="fulfilment" value="pickup" checked>
+                    Pickup
+                </label>
+            {% endif %}
+            {% if config.deliveryEnabled %}
+                <label>
+                    <input type="radio" name="fulfilment" value="delivery"{{ config.pickupEnabled ? '' : ' checked' }}>
+                    Delivery{% if config.deliveryFee %} — {{ config.currencySymbol }}{{ config.deliveryFee|number_format(2) }}{% if config.deliveryFreeOver %} (free over {{ config.currencySymbol }}{{ config.deliveryFreeOver|number_format(2) }}){% endif %}{% endif %}
+                </label>
+            {% endif %}
+        </fieldset>
+
+        <label for="{{ idPrefix }}-amount">Order amount ({{ config.currencySymbol }}){% if config.minOrderAmount %} — minimum {{ config.currencySymbol }}{{ config.minOrderAmount|number_format(2) }}{% endif %}</label>
+        <input id="{{ idPrefix }}-amount" name="orderAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 24.00">
+
+        <label for="{{ idPrefix }}-name">Your name</label>
+        <input id="{{ idPrefix }}-name" name="name" type="text" autocomplete="name">
+
+        <label for="{{ idPrefix }}-phone">Phone</label>
+        <input id="{{ idPrefix }}-phone" name="phone" type="tel" autocomplete="tel">
+
+        <label for="{{ idPrefix }}-note">What would you like to preorder?</label>
+        <textarea id="{{ idPrefix }}-note" name="orderNote" rows="3" placeholder="e.g. 1 sourdough loaf, 6 croissants"></textarea>
+    </form>
+
+    <div class="ps-errors" aria-live="polite"></div>
+    <div class="ps-result" aria-live="polite"></div>
+
+    <div class="ps-actions">
+        {% if config.whatsappNumber %}
+            <a class="ps-whatsapp" href="#" target="_blank" rel="noopener">Send preorder on WhatsApp</a>
+        {% endif %}
+        {% if config.contactEmail %}
+            <a class="ps-email" href="#">Send preorder by email</a>
+        {% endif %}
+        <a href="#" onclick="window.print(); return false;">Print preorder</a>
+    </div>
+
+    <p><small>Preorder enquiry only — {{ config.businessName ?: 'the business' }} confirms availability before you pay.</small></p>
+</section>
